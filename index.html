@@ -53,7 +53,12 @@ button:active{opacity:.7}
 }
 .small{color:#9aafa0;font-size:12px}
 .challenge{padding:12px;background:#1a2a20;border-radius:10px;margin-top:9px}
-footer{text-align:center;color:#6d8273;font-size:12px;padding:20px}
+footer{
+  text-align:center;color:#8da292;
+  font-size:12px;padding:25px;
+  line-height:1.8;border-top:1px solid #253c2c
+}
+.author{color:#7dff8a;font-weight:bold}
 </style>
 </head>
 <body>
@@ -110,7 +115,9 @@ footer{text-align:center;color:#6d8273;font-size:12px;padding:20px}
       <span>Daur Ulang</span><strong id="recycle">0 kg</strong>
     </div>
     <p class="small" style="margin-top:15px">Target pengelolaan: 5 kg</p>
-    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
   </div>
 
   <div class="card">
@@ -139,6 +146,11 @@ footer{text-align:center;color:#6d8273;font-size:12px;padding:20px}
 <footer>
   ECOPOINT © 2026<br>
   Small Action, Big Impact.
+  <br><br>
+  Dibuat oleh:<br>
+  <span class="author">Kenzo Ibrahim Zazuli</span>
+  <br>
+  9 Pioneer 1
 </footer>
 
 <script>
@@ -156,10 +168,16 @@ function addWaste(){
 
   const xp = Math.round(weight * 100);
 
-  data.push({type,weight,xp,date:new Date().toLocaleDateString("id-ID")});
-  points += xp;
+  data.push({
+    type,
+    weight,
+    xp,
+    date:new Date().toLocaleDateString("id-ID")
+  });
 
+  points += xp;
   update();
+
   document.getElementById("weight").value = "";
 }
 
@@ -178,15 +196,19 @@ function update(){
   document.getElementById("anorganic").textContent=sum("Anorganik").toFixed(2)+" kg";
   document.getElementById("recycle").textContent=sum("Daur Ulang").toFixed(2)+" kg";
 
-  document.getElementById("bar").style.width=Math.min(total/5*100,100)+"%";
+  document.getElementById("bar").style.width=
+    Math.min(total/5*100,100)+"%";
 
-  document.getElementById("history").innerHTML=data.slice().reverse().map(x=>
-    `<div class="item">
-      <span>${x.type}<br><small>${x.date}</small></span>
-      <strong>${x.weight} kg</strong>
-    </div>`
-  ).join("") || "Belum ada aktivitas.";
+  document.getElementById("history").innerHTML=
+    data.slice().reverse().map(x=>
+      `<div class="item">
+        <span>${x.type}<br><small>${x.date}</small></span>
+        <strong>${x.weight} kg</strong>
+      </div>`
+    ).join("") || "Belum ada aktivitas.";
 }
 </script>
+
 </body>
 </html>
+
